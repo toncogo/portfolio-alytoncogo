@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { project, showCommits = true } = Astro.props;
-const dateFormatter = new Intl.DateTimeFormat("pt-BR", {
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
   timeZone: "America/Campo_Grande",
 });
@@ -40,8 +40,8 @@ const formatDate = (value: string | null) => {
   )}
 
   <div class="repo-facts">
-    <span>★ {new Intl.NumberFormat("pt-BR").format(project.stars)}</span>
-    <span>⑂ {new Intl.NumberFormat("pt-BR").format(project.forks)}</span>
+    <span>★ {new Intl.NumberFormat("en-US").format(project.stars)}</span>
+    <span>⑂ {new Intl.NumberFormat("en-US").format(project.forks)}</span>
   </div>
 
   {showCommits && project.commits.length > 0 && (

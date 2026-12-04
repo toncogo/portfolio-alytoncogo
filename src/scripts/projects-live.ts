@@ -190,7 +190,7 @@ function formatDate(value: string | null): string {
   if (!value) return "Data indisponível";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "Data unavailable";
-  return new Intl.DateTimeFormat("pt-BR", {
+  return new Intl.DateTimeFormat("en-US", {
     dateStyle: "medium",
     timeZone: "America/Campo_Grande",
   }).format(date);
@@ -234,8 +234,8 @@ function renderProject(project: LiveProject): HTMLElement {
 
   const facts = document.createElement("div");
   facts.className = "repo-facts";
-  facts.append(textElement("span", "", `★ ${new Intl.NumberFormat("pt-BR").format(project.stars)}`));
-  facts.append(textElement("span", "", `⑂ ${new Intl.NumberFormat("pt-BR").format(project.forks)}`));
+  facts.append(textElement("span", "", `★ ${new Intl.NumberFormat("en-US").format(project.stars)}`));
+  facts.append(textElement("span", "", `⑂ ${new Intl.NumberFormat("en-US").format(project.forks)}`));
   card.append(facts);
 
   if (project.commits.length) {
